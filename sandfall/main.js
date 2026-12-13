@@ -1,6 +1,7 @@
 const r = require("raylib");
 const cells = require("./cells");
 const { createGrid } = require("./grid");
+const particle = require("./particle");
 
 const setup = () => {
   const SCREEN = {
@@ -15,26 +16,14 @@ const setup = () => {
 
   const cellSize = 1;
   const speed = 1;
-  const sandColor = { r: 230, g: 194, b: 136, a: 255 }; // palatte
-  const bgColor = { r: 32, g: 37, b: 43, a: 255 };
+  const palette = {
+    sand: { r: 230, g: 194, b: 136, a: 255 },
+    bg: { r: 32, g: 37, b: 43, a: 255 },
+  };
 
   const grid = createGrid(SCREEN, cellSize);
 
-  return { grid, cellSize, speed, sandColor, bgColor };
-};
-
-// I temporarily wrote this function here because ,I will add water,etc...Instead of creating sand file,I choosed to keep here
-// when I added water ,I will create seperate files.
-
-const createSand = (cells, mouse, cellSize) => {
-  const col = Math.floor(mouse.x / cellSize);
-  const row = Math.floor(mouse.y / cellSize);
-
-  if (!cells[row] || cells[row][col] === undefined) return;
-
-  if (cells[row][col] === 0) {
-    cells[row][col] = 1;
-  }
+  return { grid, cellSize, speed, palette };
 };
 
 const update = (world) => {
@@ -43,19 +32,23 @@ const update = (world) => {
   if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
     const mouse = r.GetMousePosition();
 
-    createSand(grid.cells, mouse, cellSize);
+    world.grid.cells = particle.createSand(grid.cells, mouse, cellSize);
   }
 
   cells.update(grid.cells, speed);
 };
 
 const draw = (world) => {
-  const { grid, cellSize, sandColor, bgColor } = world;
+  const {
+    grid,
+    cellSize,
+    palette: { sand, bg },
+  } = world;
 
   r.BeginDrawing();
-  r.ClearBackground(bgColor);
-  ``;
-  cells.draw(grid, cellSize, sandColor);
+  r.ClearBackground(bg);
+
+  cells.draw(grid, cellSize, sand);
 
   r.EndDrawing();
 };
