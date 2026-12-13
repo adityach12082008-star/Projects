@@ -1,5 +1,6 @@
 const r = require("raylib");
 const cells = require("./cells");
+const { createGrid } = require("./grid");
 
 const setup = () => {
   const SCREEN = {
@@ -14,18 +15,10 @@ const setup = () => {
 
   const cellSize = 1;
   const speed = 1;
-  const sandColor = { r: 230, g: 194, b: 136, a: 255 };
+  const sandColor = { r: 230, g: 194, b: 136, a: 255 }; // palatte
   const bgColor = { r: 32, g: 37, b: 43, a: 255 };
 
-  const grid = {
-    width: SCREEN.WIDTH / cellSize,
-    height: SCREEN.HEIGHT / cellSize,
-    cells: [],
-  };
-
-  grid.cells = Array.from({ length: grid.height }, () =>
-    Array.from({ length: grid.width }, () => 0),
-  );
+  const grid = createGrid(SCREEN, cellSize);
 
   return { grid, cellSize, speed, sandColor, bgColor };
 };
@@ -61,7 +54,7 @@ const draw = (world) => {
 
   r.BeginDrawing();
   r.ClearBackground(bgColor);
-
+  ``;
   cells.draw(grid, cellSize, sandColor);
 
   r.EndDrawing();
