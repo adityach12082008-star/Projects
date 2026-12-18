@@ -1,20 +1,20 @@
 const r = require("raylib");
-const { wolverine } = require("./wolverine.js");
+const { aditya } = require("./aditya.js");
 
 const setup = () => {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
-  const pixel = { size: 20 };
-  const bitmap = wolverine;
+  const pixel = { size: 1 };
+  const bitmap = aditya;
   const croppedBitmap = {};
   const viewBox = {
     x: 0,
     y: 0,
     width: 200,
     height: 200,
-    speed: 20,
+    speed: 0,
   };
 
   return { bitmap, pixel, viewBox, croppedBitmap };

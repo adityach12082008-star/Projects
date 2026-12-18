@@ -1,4 +1,5 @@
-const isInBounds = (cells, row, col) => {
-  return col >= 0 && col < cells[0].length && row >= 0 && row < cells.length;
+const isInBounds = (length, row, col) => {
+  return col >= 0 && col < length && row >= 0 && row < length;
 };
-exports.isInBounds = isInBounds;
+
+module.exports = { isInBounds };

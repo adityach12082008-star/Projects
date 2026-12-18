@@ -11,26 +11,28 @@ const calcCellDimension = (cellSize, colIndex, rowIndex) => {
 };
 
 const isCellOccupied = (cells, row, col) => {
-  return cells[row][col] === 1;
+  return cells[row][col] !== 0;
 };
 
-const drawOccupiedCell = (row, col, cellSize, color) => {
-  const cellDimension = calcCellDimension(cellSize, col, row);
+const drawOccupiedCell = (cellDimension, color) => {
   r.DrawRectangleRec(cellDimension, color);
 };
 
 const draw = ({ cells, width, height }, cellSize, color) => {
-  for (let row = 0; row < height; row++)
+  for (let row = 0; row < height; row++) {
     for (let col = 0; col < width; col++) {
       if (isCellOccupied(cells, row, col)) {
-        drawOccupiedCell(row, col, cellSize, color);
+        const cellDimension = calcCellDimension(cellSize, col, row);
+
+        drawOccupiedCell(cellDimension, color);
       }
     }
+  }
 };
 
 const moveCellVertically = (cells, row, targetRow, col) => {
+  cells[targetRow][col] = cells[row][col];
   cells[row][col] = 0;
-  cells[targetRow][col] = 1;
 };
 
 const moveCellDiagonally = (cells, row, col) => {
@@ -38,17 +40,17 @@ const moveCellDiagonally = (cells, row, col) => {
   const nextCol = col + direction;
   const nextRow = row + 1;
 
-  if (isInBounds(cells, nextRow, nextCol) && cells[nextRow][nextCol] === 0) {
+  if (isInBounds(cells.length, nextRow, nextCol) && cells[nextRow][nextCol] === 0) {
+    cells[nextRow][nextCol] = cells[row][col];
     cells[row][col] = 0;
-    cells[nextRow][nextCol] = 1;
   }
 };
 
-const findTargetRow = (cells, speed, row, col) => {
+const findTargetRow = (cells, particleSpeed, row, col) => {
   let targetRow = row;
 
-  for (let step = 1; step <= speed; step++) {
-    let nextRow = row + step;
+  for (let step = 1; step <= particleSpeed; step++) {
+    const nextRow = row + step;
 
     if (nextRow >= cells.length || isCellOccupied(cells, nextRow, col)) {
       break;
@@ -56,10 +58,11 @@ const findTargetRow = (cells, speed, row, col) => {
 
     targetRow = nextRow;
   }
+
   return targetRow;
 };
 
-const moveCells = (cells, targetRow, row, col) => {
+const moveCell = (cells, targetRow, row, col) => {
   if (targetRow > row) {
     moveCellVertically(cells, row, targetRow, col);
   } else {
@@ -67,14 +70,20 @@ const moveCells = (cells, targetRow, row, col) => {
   }
 };
 
-const update = (cells, speed) => {
-  for (let row = cells.length - 1; row >= 0; row--)
+const moveCells = (cells, particleSpeed) => {
+  for (let row = cells.length - 1; row >= 0; row--) {
     for (let col = cells[row].length - 1; col >= 0; col--) {
       if (isCellOccupied(cells, row, col)) {
-        const targetRow = findTargetRow(cells, speed, row, col);
-        moveCells(cells, targetRow, row, col);
+        const targetRow = findTargetRow(cells, particleSpeed, row, col);
+
+        moveCell(cells, targetRow, row, col);
       }
     }
+  }
+};
+
+const update = (cells, particleSpeed) => {
+  moveCells(cells, particleSpeed);
 };
 
 module.exports = { draw, update };
