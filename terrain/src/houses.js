@@ -1,6 +1,4 @@
-const generateRandom = (min, max) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-};
+const { generateRandom } = require("./math");
 
 const createHouseGenerator = function (TERRAIN, grid) {
   return {
@@ -10,8 +8,6 @@ const createHouseGenerator = function (TERRAIN, grid) {
       let placed = 0;
 
       while (placed < count && attempts < maxAttempts) {
-        attempts++;
-
         const row = generateRandom(0, grid.length - 2);
         const col = generateRandom(0, grid.length - 2);
 
@@ -29,6 +25,7 @@ const createHouseGenerator = function (TERRAIN, grid) {
 
           placed++;
         }
+        attempts++;
       }
     },
   };

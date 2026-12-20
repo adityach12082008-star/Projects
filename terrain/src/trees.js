@@ -1,6 +1,4 @@
-const generateRandom = (min, max) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-};
+const { generateRandom } = require("./math");
 
 const createTreeGenerator = function (TERRAIN, grid) {
   return {
@@ -10,8 +8,6 @@ const createTreeGenerator = function (TERRAIN, grid) {
       let placed = 0;
 
       while (placed < count && attempts < maxAttempts) {
-        attempts++;
-
         const row = generateRandom(0, grid.length - 1);
         const col = generateRandom(0, grid.length - 1);
 
@@ -19,6 +15,7 @@ const createTreeGenerator = function (TERRAIN, grid) {
           grid[row][col] = TERRAIN.TREE.id;
           placed++;
         }
+        attempts++;
       }
     },
   };
