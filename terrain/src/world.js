@@ -6,43 +6,73 @@ const generateRandom = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 };
 
-const generateHouseQuad = function (grid) {
-  const length = grid.length;
-
+const createHouseGenerator = function (grid) {
   return {
-    generatePoints: function () {
+    generatePoints: function (count) {
       const points = [];
 
-      for (let i = 0; i < 5; i++) {
-        let row = generateRandom(0, length - 2);
-        let col = generateRandom(0, length - 2);
+      for (let i = 0; i < count; i++) {
+        let r = generateRandom(1, grid.length - 2);
+        let c = generateRandom(1, grid.length - 2);
 
-        points.push({ r: row, c: col });
+        points.push({ row: r, col: c });
       }
 
       return points;
     },
 
-    placeHouses: function (grid, points) {
+    placeHousesOnGrid: function (grid, points) {
       for (const pos of points) {
-        grid[pos.r][pos.c] = "🏠";
-        grid[pos.r + 1][pos.c] = "🏠";
-        grid[pos.r][pos.c + 1] = "🏠";
-        grid[pos.r + 1][pos.c + 1] = "🏠";
+        const { row, col } = pos;
+        grid[row][col] = "🏠";
+        grid[row + 1][col] = "🏠";
+        grid[row][col + 1] = "🏠";
+        grid[row + 1][col + 1] = "🏠";
+      }
+    },
+  };
+};
+
+const createTreeGenerator = function (grid) {
+  return {
+    generatePoints: function (count) {
+      let placed = 0;
+      const points = [];
+
+      while (placed < count) {
+        const r = generateRandom(0, grid.length - 1);
+        const c = generateRandom(0, grid.length - 1);
+
+        if (grid[r][c] === "🟩") {
+          points.push({ row: r, col: c });
+          placed++;
+        }
       }
 
-      return grid;
+      return points;
+    },
+
+    placeTreesOnGrid: function (grid, points) {
+      for (const pos of points) {
+        const { row, col } = pos;
+        grid[row][col] = "🌲";
+      }
     },
   };
 };
 
 const main = function () {
-  let grid = createGrid(30);
+  const grid = createGrid(40);
 
-  const houses = generateHouseQuad(grid);
-  const points = houses.generatePoints();
+  const houseGenerator = createHouseGenerator(grid);
+  const houseLocations = houseGenerator.generatePoints(10);
 
-  grid = houses.placeHouses(grid, points);
+  houseGenerator.placeHousesOnGrid(grid, houseLocations);
+
+  const treeGenerator = createTreeGenerator(grid);
+  const treeLocations = treeGenerator.generatePoints(100);
+
+  treeGenerator.placeTreesOnGrid(grid, treeLocations);
 
   grid.forEach((row) => console.log(row.join("")));
 };
