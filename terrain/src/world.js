@@ -69,9 +69,9 @@ const main = function () {
   };
 
   const TERRAIN_LOOKUP = {
-    1: TERRAIN.GRASS.emoji,
-    2: TERRAIN.TREE.emoji,
-    3: TERRAIN.HOUSE.emoji,
+    [TERRAIN.GRASS.id]: TERRAIN.GRASS.emoji,
+    [TERRAIN.TREE.id]: TERRAIN.TREE.emoji,
+    [TERRAIN.HOUSE.id]: TERRAIN.HOUSE.emoji,
   };
 
   const grid = createGrid(TERRAIN, 40);
