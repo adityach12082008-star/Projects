@@ -1,8 +1,8 @@
 const { createHouseGenerator } = require("./houses");
 const { createTreeGenerator } = require("./trees");
 
-const createGrid = (TERRAIN, size) => {
-  return Array.from({ length: size }, () => Array.from({ length: size }, () => TERRAIN.GRASS.id));
+const createWorld = function (GRASS, size) {
+  return Array.from({ length: size }, () => Array.from({ length: size }, () => GRASS.id));
 };
 
 const main = function () {
@@ -18,7 +18,7 @@ const main = function () {
     [TERRAIN.HOUSE.id]: TERRAIN.HOUSE.emoji,
   };
 
-  const grid = createGrid(TERRAIN, 20);
+  const grid = createWorld(TERRAIN.GRASS, 20);
 
   const houseGenerator = createHouseGenerator(TERRAIN, grid);
   houseGenerator.placeHouses(10);
