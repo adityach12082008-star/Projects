@@ -8,8 +8,8 @@ const createHouseGenerator = function (TERRAIN, grid) {
       let placed = 0;
 
       while (placed < count && attempts < maxAttempts) {
-        const row = generateRandom(0, grid.length - 1);
-        const col = generateRandom(0, grid.length - 1);
+        const row = generateRandom(0, grid.length - 2);
+        const col = generateRandom(0, grid.length - 2);
 
         const canPlace =
           grid[row][col] === TERRAIN.GRASS.id &&
