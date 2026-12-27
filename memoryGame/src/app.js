@@ -30,6 +30,16 @@ const shuffle = function (array) {
   return cards;
 };
 
+const createCards = function (values) {
+  const cardValues = values.flatMap((value) => [value, value]);
+
+  return shuffle(cardValues).map((value) => ({
+    value,
+    isMatched: false,
+    isFlipped: false,
+  }));
+};
+
 const setup = function () {
   const CONFIG = getConfig();
   const { SCREEN, values } = CONFIG;
@@ -38,13 +48,7 @@ const setup = function () {
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "Memory Game");
   r.SetTargetFPS(SCREEN.FPS);
 
-  const cardValues = values.flatMap((card) => [card, card]);
-  const shuffledCards = shuffle(cardValues);
-  const cards = shuffledCards.map((value) => ({
-    value,
-    isMatched: false,
-    isFlipped: false,
-  }));
+  const cards = createCards(values);
 
   return { CONFIG, cards };
 };
