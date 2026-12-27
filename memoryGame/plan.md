@@ -31,19 +31,18 @@
 Memory Game – Implementation Plan
 Follow these steps one at a time. Complete each mini-step before moving to the next.
 
-1. Initialise Setup
+~~1. Initialise Setup~~
 
 - Set up Raylib.
 - Initialise window settings.
 - Set target FPS.
 
-2. Create Window
+~~2. Create Window~~
 
 - Create the game window.
 - Set window width and height.
-- Verify the window opens correctly.
 
-3. Draw Grid
+~~3. Draw Grid~~
 
 - Decide the number of rows and columns.
 - Calculate grid dimensions.
@@ -53,6 +52,7 @@ Follow these steps one at a time. Complete each mini-step before moving to the n
 4. Fill Grid with Array of Cards
 
 - Create an array to hold cards.
+- Shuffle the cards.
 - Decide the card data structure.
 - Set up the card values.
 - Make the grid size configurable.

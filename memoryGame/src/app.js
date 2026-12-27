@@ -1,36 +1,63 @@
 const r = require("raylib");
 
 const getConfig = function () {
-  const WIDTH = 1000;
-  const HEIGHT = 800;
-  const FPS = 60;
+  const SCREEN = { WIDTH: 1000, HEIGHT: 800, FPS: 60 };
 
-  const GRID_WIDTH = 500;
-  const GRID_HEIGHT = 500;
+  const GRID = { WIDTH: 600, HEIGHT: 600, ROWS: 4, COLS: 4 };
 
-  const ROWS = 4;
-  const COLS = 4;
+  GRID.X = (SCREEN.WIDTH - GRID.WIDTH) / 2;
+  GRID.Y = ((SCREEN.HEIGHT - GRID.HEIGHT) * 85) / 100;
 
-  const GRID_X = (WIDTH - GRID_WIDTH) / 2;
-  const GRID_Y = ((HEIGHT - GRID_HEIGHT) * 85) / 100;
+  GRID.CELL_WIDTH = GRID.WIDTH / GRID.COLS;
+  GRID.CELL_HEIGHT = GRID.HEIGHT / GRID.ROWS;
 
-  return { WIDTH, HEIGHT, FPS, GRID_HEIGHT, GRID_WIDTH, ROWS, COLS, GRID_X, GRID_Y };
+  const values = [1, 2, 3, 4, 5, 6, 7, 8];
+
+  return { SCREEN, GRID, values };
 };
 
 const running = function () {
   return !r.WindowShouldClose();
 };
 
+const shuffle = function (array) {
+  const cards = [...array];
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(r.GetRandomValue(0, i));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+
+  return cards;
+};
+
 const setup = function () {
   const CONFIG = getConfig();
+  const { SCREEN, values } = CONFIG;
 
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(CONFIG.WIDTH, CONFIG.HEIGHT, "Memory Game");
-  r.SetTargetFPS(CONFIG.FPS);
+  r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "Memory Game");
+  r.SetTargetFPS(SCREEN.FPS);
 
-  const grid = Array.from({ length: CONFIG.ROWS }, () => Array(CONFIG.COLS).fill(0));
+  const cardValues = values.flatMap((card) => [card, card]);
+  const shuffledCards = shuffle(cardValues);
+  const cards = shuffledCards.map((value) => ({
+    value,
+    isMatched: false,
+    isFlipped: false,
+  }));
 
-  return { grid, CONFIG };
+  return { CONFIG, cards };
+};
+
+const drawGrid = function (GRID) {
+  for (let row = 0; row < GRID.ROWS; row++) {
+    for (let col = 0; col < GRID.COLS; col++) {
+      const x = GRID.X + col * GRID.CELL_WIDTH;
+      const y = GRID.Y + row * GRID.CELL_HEIGHT;
+
+      r.DrawRectangleLines(x, y, GRID.CELL_WIDTH, GRID.CELL_HEIGHT, r.BLACK);
+    }
+  }
 };
 
 const update = function (world) {};
@@ -41,17 +68,7 @@ const draw = function (world) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  const CELL_WIDTH = CONFIG.GRID_WIDTH / CONFIG.COLS;
-  const CELL_HEIGHT = CONFIG.GRID_HEIGHT / CONFIG.ROWS;
-
-  for (let row = 0; row < CONFIG.ROWS; row++) {
-    for (let col = 0; col < CONFIG.COLS; col++) {
-      const x = CONFIG.GRID_X + col * CELL_WIDTH;
-      const y = CONFIG.GRID_Y + row * CELL_HEIGHT;
-
-      r.DrawRectangleLines(x, y, CELL_WIDTH, CELL_HEIGHT, r.BLACK);
-    }
-  }
+  drawGrid(CONFIG.GRID);
 
   r.EndDrawing();
 };
