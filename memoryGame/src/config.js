@@ -15,4 +15,4 @@ const getConfig = function () {
 
   return { SCREEN, GRID, values };
 };
-exports.exports = { getConfig };
+module.exports = { getConfig };

@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { getConfig } = require("./getConfig");
+const { getConfig } = require("./config.js");
 
 const running = function () {
   return !r.WindowShouldClose();
