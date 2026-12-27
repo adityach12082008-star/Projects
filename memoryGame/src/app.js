@@ -22,6 +22,7 @@ const running = function () {
 
 const shuffle = function (array) {
   const cards = [...array];
+
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(r.GetRandomValue(0, i));
     [cards[i], cards[j]] = [cards[j], cards[i]];
@@ -30,7 +31,7 @@ const shuffle = function (array) {
   return cards;
 };
 
-const createCards = function (values) {
+const createDeck = function (values) {
   const cardValues = values.flatMap((value) => [value, value]);
 
   return shuffle(cardValues).map((value) => ({
@@ -48,7 +49,7 @@ const setup = function () {
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "Memory Game");
   r.SetTargetFPS(SCREEN.FPS);
 
-  const cards = createCards(values);
+  const cards = createDeck(values);
 
   return { CONFIG, cards };
 };
