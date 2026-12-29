@@ -36,9 +36,7 @@ const drawGrid = function (GRID) {
 const update = function (world) {};
 
 const draw = function (world) {
-  const {
-    CONFIG: { GRID, SCREEN },
-  } = world;
+  const { GRID, SCREEN } = world.CONFIG;
 
   r.BeginDrawing();
   r.ClearBackground(SCREEN.COLOR);
