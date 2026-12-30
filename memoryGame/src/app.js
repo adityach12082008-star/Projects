@@ -1,6 +1,7 @@
 const r = require("raylib");
 const { getConfig } = require("./config.js");
 const { createDeck } = require("./deck.js");
+const { drawCards } = require("./cards.js");
 
 const running = function () {
   return !r.WindowShouldClose();
@@ -19,29 +20,16 @@ const setup = function () {
 
   return { CONFIG, deck };
 };
-
-const drawGrid = function (GRID) {
-  const { X, Y, CELL_WIDTH, CELL_HEIGHT, COLOR, ROWS, COLS } = GRID;
-
-  for (let row = 0; row < ROWS; row++) {
-    for (let column = 0; column < COLS; column++) {
-      const x = X + column * CELL_WIDTH;
-      const y = Y + row * CELL_HEIGHT;
-
-      r.DrawRectangleLines(x, y, CELL_WIDTH, CELL_HEIGHT, COLOR);
-    }
-  }
-};
-
 const update = function (world) {};
 
 const draw = function (world) {
   const { GRID, SCREEN } = world.CONFIG;
+  const { deck } = world;
 
   r.BeginDrawing();
   r.ClearBackground(SCREEN.COLOR);
 
-  drawGrid(GRID);
+  drawCards(deck.get(), GRID);
 
   r.EndDrawing();
 };
