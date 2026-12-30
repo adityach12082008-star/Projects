@@ -1,8 +1,5 @@
 const r = require("raylib");
-
-const createCard = function (value) {
-  return { value, isMatched: false, isFlipped: false };
-};
+const { createCard } = require("./cards");
 
 const createDeck = function (values) {
   const deck = values.flatMap((value) => [createCard(value), createCard(value)]);
