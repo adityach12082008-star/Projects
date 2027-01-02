@@ -1,7 +1,7 @@
 const r = require("raylib");
 
 const createCard = function (value) {
-  return { value, isMatched: false, isFlipped: true, x: 0, y: 0 };
+  return { value, isMatched: false, isFlipped: false, x: 0, y: 0 };
 };
 
 const drawCard = function (card, width, height) {
