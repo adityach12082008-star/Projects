@@ -16,6 +16,19 @@ const createDeck = function (values) {
         [deck[index], deck[randomIndex]] = [deck[randomIndex], deck[index]];
       }
     },
+
+    updatePositions: function (GRID) {
+      const { X, Y, ROWS, COLS, CELL_HEIGHT, CELL_WIDTH } = GRID;
+
+      for (let row = 0; row < ROWS; row++) {
+        for (let col = 0; col < COLS; col++) {
+          const index = row * COLS + col;
+
+          deck[index].x = X + col * CELL_WIDTH;
+          deck[index].y = Y + row * CELL_HEIGHT;
+        }
+      }
+    },
   };
 };
 
