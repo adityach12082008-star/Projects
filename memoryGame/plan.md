@@ -59,13 +59,15 @@ Follow these steps one at a time. Complete each mini-step before moving to the n
 
 5. Add Cards – Mini To-Do List
    Each phase focuses on one small task. Finish it before moving forward.
-   - Phase 1: Position Cards
-     - Calculate each card's X position.
-     - Calculate each card's Y position.
-     - Draw cards at their calculated positions.
-   - Phase 2: Draw Cards
-     - Draw all cards face down.
-     - Verify all cards appear correctly.
+
+   ~~- Phase 1: Position Cards~~
+   - Calculate each card's X position.
+   - Calculate each card's Y position.
+   - Draw cards at their calculated positions.
+
+   ~~- Phase 2: Draw Cards~~
+   - Draw all cards face down.
+   - Verify all cards appear correctly.
 
    - Phase 3: Flip Cards
      - Detect mouse click.

@@ -8,8 +8,8 @@ const running = function () {
 };
 
 const setup = function () {
-  const CONFIG = getConfig();
-  const { SCREEN, values } = CONFIG;
+  const DATA = getConfig();
+  const { SCREEN, GRID, values } = DATA;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "Memory Game");
@@ -17,13 +17,15 @@ const setup = function () {
 
   const deck = createDeck(values);
   deck.shuffle();
+  deck.updatePositions(GRID);
 
-  return { CONFIG, deck };
+  return { DATA, deck };
 };
+
 const update = function (world) {};
 
 const draw = function (world) {
-  const { GRID, SCREEN } = world.CONFIG;
+  const { GRID, SCREEN } = world.DATA;
   const { deck } = world;
 
   r.BeginDrawing();
