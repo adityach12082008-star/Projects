@@ -1,26 +1,25 @@
 const r = require("raylib");
 
 const createCard = function (value) {
-  return { value, isMatched: false, isFlipped: false, x: 0, y: 0 };
+  return { value, isMatched: false, isFlipped: true, x: 0, y: 0 };
 };
 
-const drawCard = function (card, x, y, width, height) {
-  r.DrawRectangle(x, y, width, height, r.GRAY);
+const drawCard = function (card, width, height) {
+  const { x, y, value, isFlipped } = card;
 
+  r.DrawRectangle(x, y, width, height, r.GRAY);
   r.DrawRectangleLines(x, y, width, height, r.WHITE);
 
-  if (card.isFlipped) {
-    const text = String(card.value);
+  if (isFlipped) {
     const fontSize = 30;
-
-    r.DrawText(text, x, y, fontSize, r.WHITE);
+    r.DrawText(String(value), x, y, fontSize, r.WHITE);
   }
 };
 
 const drawCards = function (cards, GRID) {
   const { CELL_WIDTH, CELL_HEIGHT } = GRID;
 
-  cards.forEach((card) => drawCard(card, card.x, card.y, CELL_WIDTH, CELL_HEIGHT));
+  cards.forEach((card) => drawCard(card, CELL_WIDTH, CELL_HEIGHT));
 };
 
 module.exports = { createCard, drawCards };
