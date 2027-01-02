@@ -20,9 +20,7 @@ const drawCard = function (card, x, y, width, height) {
 const drawCards = function (cards, GRID) {
   const { CELL_WIDTH, CELL_HEIGHT } = GRID;
 
-  for (let index = 0; index < cards.length; index++) {
-    drawCard(cards[index], cards[index].x, cards[index].y, CELL_WIDTH, CELL_HEIGHT);
-  }
+  cards.forEach((card) => drawCard(card, card.x, card.y, CELL_WIDTH, CELL_HEIGHT));
 };
 
 module.exports = { createCard, drawCards };
